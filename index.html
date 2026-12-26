@@ -91,12 +91,12 @@ svg.emblema{max-width:300px}
 .victorias h3{font-size:30px;margin:24px 0 10px}
 .victorias p{color:var(--niebla);max-width:34ch}
 .mas{text-align:center;padding:38px 0 0}
-.mas p{max-width:46ch;margin:0 auto;text-wrap:balance}
+.mas p{max-width:70ch;margin:0 auto;text-wrap:balance}
 .mas b{color:var(--oro-luz)}
 .mas .pronto{margin-top:12px;font-size:15px;color:var(--niebla)}
 .campo{padding:120px 0 0}
-.campo header{padding:0 var(--lado) 44px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
-.campo header p{max-width:44ch;color:var(--niebla)}
+.campo header{padding:0 var(--lado) 36px}
+.campo header p{max-width:100ch;margin-top:14px;color:var(--niebla)}
 .visor{position:relative;cursor:zoom-in;display:block;width:100%}
 .visor img{width:100%;max-height:82vh;object-fit:cover;aspect-ratio:16/9}
 .visor span{position:absolute;left:var(--lado);bottom:26px;font:600 clamp(24px,3vw,44px) Serif4,Georgia,serif;text-shadow:0 2px 14px #000,0 0 4px #000}
@@ -209,6 +209,9 @@ footer a:hover{color:#fff;text-decoration:underline}
  .victorias svg.emblema{width:auto;max-width:100%;margin:0 auto}
  .victorias .monumentos{justify-content:center}
  .victorias p{margin:0 auto}
+ .partida li{text-align:center;padding-right:0}
+ .partida li::before{left:50%;transform:translateX(-50%)}
+ .partida li p{margin:0 auto}
 }
 @media(max-width:420px){nav .marca{font-size:17px}nav{gap:10px}.btn.chico{padding:7px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.tropa{overflow-x:auto}}
