@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
+<title>AGE OF UNSM · Estrategia en la selva</title>
+<meta name="description" content="Juego de estrategia en tiempo real ambientado en la Universidad Nacional de San Martín.">
+<style>
+@font-face{font-family:Serif4;src:url(img/serif.ttf);font-display:swap}
+:root{--selva:#05120d;--hondo:#0a1f17;--hueso:#f1ebdd;--niebla:#b4c0b3;--oro:#d9a441;--oro-luz:#f6d488;--c:#c4622d;--lado:clamp(20px,5.5vw,96px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{background:var(--selva);color:var(--hueso);font:17px/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Serif4,Georgia,serif;font-weight:600;line-height:1.05}
+h2{font-size:clamp(36px,5vw,70px);letter-spacing:-.015em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--oro-luz);outline-offset:3px}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;height:68px;display:flex;align-items:center;gap:34px;padding:0 var(--lado);background:#05120df7;border-bottom:1px solid var(--oro)}
+nav .marca{margin-right:auto;font:600 21px Serif4,Georgia,serif;letter-spacing:.08em;color:var(--oro-luz)}
+nav .l{font-weight:600;font-size:15.5px;color:#fff;padding:6px 0;border-bottom:2px solid transparent}
+nav .l:hover{border-color:var(--oro)}
+.menu{display:none;font-weight:600;font-size:15px;color:#fff;border:1px solid #f1ebdd55;border-radius:3px;padding:7px 14px}
+.btn{display:inline-block;background:var(--oro);color:#1d1303;font-weight:700;padding:17px 34px;border-radius:3px;outline:1px solid var(--oro);outline-offset:4px;transition:background .2s,outline-offset .2s}
+.btn:hover{background:var(--oro-luz);outline-offset:6px}
+.enlaces{display:contents}
+.btn.chico{padding:8px 18px;font-size:14.5px;outline-offset:3px}
+
+.portada{min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;padding-top:68px}
+.fondo{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.fondo img{width:100%;height:100%;object-fit:cover;animation:acercar 14s cubic-bezier(.2,.6,.3,1) both}
+@keyframes acercar{from{transform:scale(1.16)}to{transform:scale(1.04)}}
+.fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05120df0,#05120da0 40%,#05120d00 72%),linear-gradient(0deg,var(--selva) 2%,#05120d00 45%)}
+.lema{flex:1;display:flex;flex-direction:column;justify-content:center;padding:44px var(--lado) 20px}
+.lema h1{font-size:clamp(52px,min(11.5vw,21svh),176px);letter-spacing:-.025em;line-height:.86;max-width:7ch;text-shadow:0 10px 40px #000a}
+.lema p{font-size:clamp(18px,1.7vw,23px);max-width:40ch;margin:26px 0 34px;text-shadow:0 2px 10px #000}
+.lema div{display:flex;align-items:center;flex-wrap:wrap;gap:16px 30px}
+.lema small{font-size:14.5px;color:var(--niebla)}
+
+/* Las siete facultades formadas al pie de la portada: la primera elección del jugador. */
+.fila{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 var(--lado) 18px;gap:4px}
+.fila button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;border-bottom:3px solid #f1ebdd2e;padding-bottom:10px;transition:border-color .25s}
+.fila img{height:clamp(46px,9vh,96px);width:100%;object-fit:contain;filter:drop-shadow(0 10px 8px #000c);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.fila span{font:600 clamp(13px,1.3vw,19px) Serif4,Georgia,serif;letter-spacing:.06em}
+.fila button:hover{border-color:var(--de)}
+.fila button:hover img{transform:translateY(-12px) scale(1.14)}
+
+.bandos{background:radial-gradient(90% 70% at 25% 45%,color-mix(in srgb,var(--c) 52%,transparent),transparent 72%),var(--hondo);transition:background-color .4s;padding:110px var(--lado) 90px;border-top:3px solid var(--c)}
+.bandos>h2{max-width:14ch}
+.selector{display:flex;flex-wrap:wrap;margin:34px 0 10px;border-bottom:1px solid #f1ebdd30}
+.selector button{font:600 clamp(17px,2.2vw,30px) Serif4,Georgia,serif;padding:12px clamp(10px,2vw,28px);color:#f1ebdd8c;border-bottom:4px solid transparent;margin-bottom:-1px;transition:color .2s}
+.selector button:hover{color:var(--hueso)}
+.selector button[aria-selected=true]{color:#fff;border-color:var(--oro-luz)}
+.duelo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,80px);align-items:center;min-height:520px}
+.figura{position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-self:stretch}
+.figura b{position:absolute;font:600 clamp(110px,17vw,300px)/1 Serif4,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px #f1ebdd30;letter-spacing:-.04em;top:6%;left:0;white-space:nowrap}
+.figura img{position:relative;width:100%;max-height:470px;object-fit:contain;filter:drop-shadow(0 34px 24px #000b)}
+.entra{animation:entra .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateX(-46px)}}
+.texto h3{font-size:clamp(28px,2.8vw,42px)}
+.texto .frase{font:italic 21px/1.4 Serif4,Georgia,serif;color:var(--oro-luz);margin:14px 0 22px}
+.texto ul{list-style:none}
+.texto li{padding:12px 0;border-top:1px solid #f1ebdd26}
+.poder{margin-top:20px;padding:4px 0 4px 22px;border-left:4px solid var(--oro)}
+.poder b{display:block;font:600 25px Serif4,Georgia,serif}
+.tropa{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:46px;background:linear-gradient(#f1ebdd55,#f1ebdd55) 0 130px/100% 1px no-repeat}
+.tropa figure{text-align:center}
+.tropa img{height:130px;width:100%;object-fit:contain;object-position:bottom;padding:0 8px;filter:drop-shadow(0 8px 6px #000a);transition:transform .25s}
+.tropa figure:hover img{transform:translateY(-10px)}
+.tropa figcaption{font-size:14px;margin-top:14px;line-height:1.3;color:var(--niebla)}
+
+.modos{padding:120px var(--lado) 0}
+.victorias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:54px;border-top:1px solid var(--oro);border-bottom:1px solid #f1ebdd26}
+.victorias article{padding:34px 30px 38px}
+.victorias article+article{border-left:1px solid #f1ebdd26}
+.victorias .emblema{display:block;height:150px;width:100%;filter:drop-shadow(0 14px 10px #000a)}
+svg.emblema{max-width:300px}
+.monumentos{display:flex!important;align-items:flex-end;gap:10px}
+.monumentos img{flex:1 1 0;min-width:0;max-width:33%;height:100%;object-fit:contain;object-position:bottom}
+.victorias h3{font-size:30px;margin:24px 0 10px}
+.victorias p{color:var(--niebla);max-width:34ch}
+.modos ul{list-style:none;margin-top:30px}
+.modos li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #f1ebdd1f}
+.modos li b{font:600 22px Serif4,Georgia,serif}
+.modos li span{color:var(--niebla);text-align:right}
+.modos li.pronto b,.modos li.pronto span{color:#f1ebdd6b}
+.campo{padding:120px 0 0}
+.campo header{padding:0 var(--lado) 44px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+.campo header p{max-width:44ch;color:var(--niebla)}
+.visor{position:relative;cursor:zoom-in;display:block;width:100%}
+.visor img{width:100%;max-height:82vh;object-fit:cover;aspect-ratio:16/9}
+.visor span{position:absolute;left:var(--lado);bottom:26px;font:600 clamp(24px,3vw,44px) Serif4,Georgia,serif;text-shadow:0 2px 14px #000,0 0 4px #000}
+.tira{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;background:var(--selva);padding-top:3px}
+.tira button{opacity:.45;transition:opacity .2s;border-bottom:4px solid transparent}
+.tira button:hover{opacity:.85}
+.tira button[aria-pressed=true]{opacity:1;border-color:var(--oro)}
+.tira img{aspect-ratio:16/9;object-fit:cover;width:100%}
+dialog{margin:auto;max-width:96vw;border:1px solid var(--oro);background:#000;cursor:zoom-out}
+dialog::backdrop{background:#000e}
+dialog img{max-height:92vh}
+
+.partida{padding:130px var(--lado)}
+.partida ol{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:60px;border-top:1px solid var(--oro)}
+.partida li{counter-increment:n;padding:34px 30px 0 0;position:relative}
+.partida li::before{content:counter(n);position:absolute;top:-23px;left:0;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--selva);border:1px solid var(--oro);color:var(--oro-luz);font:600 21px Serif4,Georgia,serif}
+.partida h3{font-size:30px;margin:14px 0 10px}
+.partida li p{color:var(--niebla);max-width:30ch}
+.partida>p{margin-top:54px;font:600 clamp(19px,2vw,27px)/1.4 Serif4,Georgia,serif;max-width:46ch}
+
+.final{position:relative;text-align:center;padding:150px var(--lado) 130px;background:linear-gradient(#05120de0,#05120db8,#05120df2),url(img/base-fdcp.jpg) center/cover}
+.final h2{font-size:clamp(46px,8vw,120px)}
+.final>p{margin:20px auto 44px;max-width:46ch}
+.final .btn{font-size:21px;padding:22px 56px}
+.final>.aviso{margin:28px auto 0;max-width:62ch;font-size:14px;color:var(--niebla)}
+.aviso a{text-decoration:underline}
+.final ol{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 44px;margin-top:46px;padding-left:20px;color:var(--niebla);font-size:15px}
+footer{padding:44px var(--lado);border-top:1px solid #f1ebdd26;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--niebla)}
+footer b{font:600 18px Serif4,Georgia,serif;letter-spacing:.08em;color:var(--oro-luz)}
+
+@media(max-width:940px){
+ nav{gap:14px}.menu{display:block}
+ nav .enlaces{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#05120dfc;border-bottom:1px solid var(--oro);padding:6px var(--lado) 14px}
+ nav.abierto .enlaces{display:flex}
+ nav .l{padding:13px 0;font-size:17px}
+ .duelo{grid-template-columns:minmax(0,1fr);min-height:0}
+ .figura{min-height:300px}
+ .fila{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
+ .tropa{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:26px;background:none}
+ .tropa img{height:100px}
+ .partida ol{grid-template-columns:minmax(0,1fr);gap:44px}
+ .partida li{border-top:1px solid #d9a44155}
+ .partida ol{border:0}
+ .tira{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .victorias{grid-template-columns:minmax(0,1fr)}.victorias article{padding:30px 0}.victorias article+article{border-left:0;border-top:1px solid #f1ebdd26}
+}
+@media(max-width:420px){nav .marca{font-size:17px}nav{gap:10px}.btn.chico{padding:7px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="marca" href="#inicio">AGE OF UNSM</a>
+  <div class="enlaces" id="enlaces">
+    <a class="l" href="#facultades">Facultades</a>
+    <a class="l" href="#modos">Modos</a>
+    <a class="l" href="#galeria">Galería</a>
+    <a class="l" href="#como">Cómo se juega</a>
+  </div>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="enlaces">Menú</button>
+  <a class="btn chico" href="#descarga">Descargar</a>
+</nav>
+
+<header class="portada" id="inicio">
+  <div class="fondo"><img src="img/base-fca.jpg" alt=""></div>
+  <div class="lema">
+    <h1>AGE OF UNSM</h1>
+    <p>Siete facultades se disputan la selva de San Martín. Levanta la tuya, sube de ciclo y conquista a las demás.</p>
+    <div><a class="btn" href="#descarga">Descargar para Windows</a><small>Gratis, versión alfa 0.7.0</small></div>
+  </div>
+  <div class="fila" id="fila" aria-label="Elige tu facultad"></div>
+</header>
+
+<section class="bandos" id="facultades">
+  <h2>Elige con quién vas a pelear</h2>
+  <div class="selector" id="selector" role="tablist" aria-label="Facultades"></div>
+  <div class="duelo" role="tabpanel">
+    <div class="figura"><b id="marca" aria-hidden="true"></b><img id="edificio" alt=""></div>
+    <div class="texto">
+      <h3 id="carrera"></h3>
+      <p class="frase" id="lema"></p>
+      <ul id="rasgos"></ul>
+      <div class="poder"><b id="habilidad"></b><span id="efecto"></span></div>
+    </div>
+  </div>
+  <div class="tropa" id="tropa"></div>
+</section>
+
+<section class="modos" id="modos">
+  <h2>Modos de juego</h2>
+  <div class="victorias">
+    <article><svg class="emblema" preserveAspectRatio="xMinYMax meet" viewBox="0 0 200 150" role="img" aria-label="Trofeo del primer puesto">
+      <g fill="#8a6f33"><ellipse cx="46" cy="122" rx="12" ry="5" transform="rotate(35 46 122)"/><ellipse cx="32" cy="103" rx="12" ry="5" transform="rotate(62 32 103)"/><ellipse cx="27" cy="81" rx="12" ry="5" transform="rotate(88 27 81)"/><ellipse cx="32" cy="59" rx="12" ry="5" transform="rotate(112 32 59)"/><ellipse cx="45" cy="40" rx="12" ry="5" transform="rotate(138 45 40)"/><g transform="matrix(-1 0 0 1 200 0)"><ellipse cx="46" cy="122" rx="12" ry="5" transform="rotate(35 46 122)"/><ellipse cx="32" cy="103" rx="12" ry="5" transform="rotate(62 32 103)"/><ellipse cx="27" cy="81" rx="12" ry="5" transform="rotate(88 27 81)"/><ellipse cx="32" cy="59" rx="12" ry="5" transform="rotate(112 32 59)"/><ellipse cx="45" cy="40" rx="12" ry="5" transform="rotate(138 45 40)"/></g></g>
+      <g fill="#e3b04b"><path d="M66 18h68v34c0 24-15 40-34 40S66 76 66 52z"/><path d="M93 90h14v24H93z"/><path d="M76 112h48v12H76z"/></g>
+      <path d="M66 28H52c0 22 8 34 22 36M134 28h14c0 22-8 34-22 36" fill="none" stroke="#e3b04b" stroke-width="7"/>
+      <path fill="#c4902f" d="M68 126h64v14H68z"/>
+      <text x="100" y="64" text-anchor="middle" font-family="Serif4,Georgia,serif" font-size="30" font-weight="600" fill="#1a1406">1.º</text>
+    </svg><h3>Estándar</h3><p>Guerra hasta el final: gana la facultad que elimine a todas las demás.</p></article>
+    <article><svg class="emblema" preserveAspectRatio="xMinYMax meet" viewBox="0 0 274 150" role="img" aria-label="Escalera de los diez ciclos">
+      <g text-anchor="middle" font-family="Serif4,Georgia,serif" font-size="12" fill="#f1ebdd"><rect x="4" y="112" width="22" height="20" rx="2" fill="rgb(70,92,62)"/><text x="15" y="146">1</text><rect x="31" y="102" width="22" height="30" rx="2" fill="rgb(83,100,63)"/><text x="42" y="146">2</text><rect x="58" y="92" width="22" height="40" rx="2" fill="rgb(96,108,64)"/><text x="69" y="146">3</text><rect x="85" y="82" width="22" height="50" rx="2" fill="rgb(109,116,65)"/><text x="96" y="146">4</text><rect x="112" y="72" width="22" height="60" rx="2" fill="rgb(122,124,66)"/><text x="123" y="146">5</text><rect x="139" y="62" width="22" height="70" rx="2" fill="rgb(135,132,67)"/><text x="150" y="146">6</text><rect x="166" y="52" width="22" height="80" rx="2" fill="rgb(148,140,68)"/><text x="177" y="146">7</text><rect x="193" y="42" width="22" height="90" rx="2" fill="rgb(161,148,69)"/><text x="204" y="146">8</text><rect x="220" y="32" width="22" height="100" rx="2" fill="rgb(174,156,70)"/><text x="231" y="146">9</text><rect x="247" y="22" width="22" height="110" rx="2" fill="#e3b04b"/><text x="258" y="146">10</text></g>
+      <path d="M258 22V2" stroke="#f1ebdd" stroke-width="2"/><path fill="#e3b04b" d="M258 2l-22 6 22 7z"/>
+    </svg><h3>Carrera de 10 ciclos</h3><p>Gana quien llegue primero al décimo ciclo. Cada ciclo pide sus propios edificios.</p></article>
+    <article><div class="emblema monumentos" role="img" aria-label="Monumentos de las facultades"><img src="img/monumento-fce.webp" alt=""><img src="img/monumento-fdcp.webp" alt=""><img src="img/monumento-fca.webp" alt=""></div><h3>Construcción de monumentos</h3><p>Gana quien termine antes el monumento de su facultad y lo defienda.</p></article>
+  </div>
+  <ul>
+    <li><b>Tutorial</b><span>Una partida corta y guiada para aprender lo básico.</span></li>
+    <li><b>Partida guardada</b><span>Guarda tu partida y sigue después.</span></li>
+    <li class="pronto"><b>Campañas</b><span>Próximamente</span></li>
+    <li class="pronto"><b>Multijugador</b><span>Próximamente</span></li>
+    <li class="pronto"><b>Partida personalizada</b><span>Próximamente</span></li>
+  </ul>
+</section>
+
+<section class="campo" id="galeria">
+  <header><h2>Así se ve en el campo</h2><p>Las bases de las siete facultades dentro del juego. Elige una abajo y tócala para verla a pantalla completa.</p></header>
+  <button class="visor" id="visor" aria-label="Ver en grande"><img alt=""><span></span></button>
+  <div class="tira" id="tira"></div>
+</section>
+
+<section class="partida" id="como">
+  <h2>Una partida, de principio a fin</h2>
+  <ol>
+    <li><h3>Recolecta</h3><p>Manda a tus trabajadores por madera y comida. Las videoconferencias y los comedores suman dinero y alimento.</p></li>
+    <li><h3>Construye</h3><p>Levanta habitaciones, almacenes, cuarteles, torres y muros alrededor de tu facultad.</p></li>
+    <li><h3>Sube de ciclo</h3><p>Cada ciclo abre estructuras, unidades, mejoras y la habilidad de tu facultad.</p></li>
+    <li><h3>Vence</h3><p>Conquista las facultades rivales o gana levantando tu monumento.</p></li>
+  </ol>
+  <p>Cuatro mapas, Tarapoto, Moyobamba, Lamas y Rioja, contra un máximo de cinco rivales y en tres niveles de dificultad.</p>
+</section>
+
+<section class="final" id="descarga">
+  <h2>Entra a la selva</h2>
+  <p>Para un jugador, en Windows. No necesitas internet ni crear una cuenta.</p>
+  <a class="btn" href="https://github.com/JOCHIMANU/age-of-unsm/releases/latest/download/AGE-OF-UNSM-Instalador.exe">Descargar instalador <span id="peso">(81 MB)</span></a>
+  <ol><li>Abre el instalador</li><li>Acepta los términos y elige la carpeta</li><li>Juega desde el acceso directo</li></ol>
+  <p class="aviso">El instalador todavía no tiene firma digital, así que Windows puede mostrar «Windows protegió su PC». Si lo descargaste de esta página, pulsa «Más información» y luego «Ejecutar de todas formas».</p>
+  <p class="aviso"><a href="https://github.com/JOCHIMANU/age-of-unsm/releases/latest/download/AGE-OF-UNSM.zip">O descarga el ZIP, sin instalación</a></p>
+</section>
+
+<footer><b>AGE OF UNSM</b><span>Versión alfa 0.7.0</span><span>Proyecto estudiantil independiente ambientado en la Universidad Nacional de San Martín. No es un producto oficial de la universidad.</span></footer>
+
+<dialog id="grande"><img alt=""></dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const F = [
+ {id:'fisi',s:'FISI',c:'#993df0',n:'Ingeniería de Sistemas e Informática',l:'Robots, drones y código para que todo salga más rápido.',
+  r:['El ingeniero de sistemas entra a los edificios y acelera su producción.','Explora con un dron.','Combate con robots, drones y barcos.'],
+  h:'Hackeo',e:'Durante 25 s apaga las torres enemigas del círculo y detiene lo que sus edificios producen.',u:['Trabajador','Dron','Ing. de sistemas']},
+ {id:'fica',s:'FICA',c:'#ff850f',n:'Ingeniería Civil y Arquitectura',l:'Nadie levanta una base como ellos.',
+  r:['El ingeniero civil construye al doble y repara gratis.','Explora con un tractor.','Obreros blindados, vehículos de obra y barcazas.'],
+  h:'Obra de emergencia',e:'Durante 30 s repara tus estructuras del círculo y sus obras avanzan al triple.',u:['Trabajador','Tractor','Ing. civil']},
+ {id:'fcs',s:'FCS',c:'#6bd1ff',n:'Ciencias de la Salud · Obstetricia',l:'Cuidar a los suyos es su forma de ganar.',
+  r:['Médicos que curan más rápido y más baratos.','La obstetra cura gratis a quien tenga cerca.','Debilidad: sus tropas son algo más frágiles.'],
+  h:'Jornada de salud',e:'Tus unidades del círculo recuperan toda su vida en unos 15 s.',u:['Trabajadora','Moto de visita','Obstetra']},
+ {id:'fdcp',s:'FDCP',c:'#f5bd29',n:'Derecho y Ciencias Políticas',l:'El mapa se gana con papeles en regla.',
+  r:['Su camioneta toma sitios en la mitad de tiempo y frena a quien recolecta.','Lo que toma cuesta el doble quitárselo.','Debilidad: estructuras con 20 % menos vida.'],
+  h:'Conciliación',e:'Nadie dispara ni recibe disparos dentro del círculo durante 12 s: ni tropas ni torres.',u:['Practicante','Camioneta','Abogado']},
+ {id:'fce',s:'FCE',c:'#2e6bf5',n:'Ciencias Económicas',l:'Quien maneja la plata maneja la guerra.',
+  r:['Los contadores suman en los almacenes de madera y comida.','Los sitios neutrales le rinden 50 % más y su mototaxi cobra por visitar.','Debilidad: tropas 25 % más lentas de formar.'],
+  h:'Reactivación económica',e:'Tus trabajadores del círculo recolectan el doble por un rato.',u:['Auxiliar','Mototaxi','Contador']},
+ {id:'fmh',s:'FMH',c:'#c2a8e6',n:'Medicina Humana',l:'Aquí nadie cae a la primera.',
+  r:['Médicos mejores y enfermeros que evitan caídas.','Explora en ambulancia.','Debilidad: sus tropas cuestan 20 % más.'],
+  h:'Cuarentena',e:'Los enemigos del círculo tardan el doble en volver a disparar.',u:['Residente','Ambulancia','Enfermero']},
+ {id:'fca',s:'FCA',c:'#38b83d',n:'Ciencias Agrarias · Agronomía',l:'La tierra da, y da otra vez.',
+  r:['Chacras en cualquier lugar, que se resiembran desde el almacén de comida.','El agrónomo mejora las chacras y replanta árboles; el motocarguero acarrea la carga.','Debilidad: subir de ciclo le tarda 20 % más.'],
+  h:'Sequía',e:'Durante 60 s todos los enemigos recolectan comida a la mitad, estén donde estén.',u:['Sembrador','Motocarguero','Agrónomo']}
+];
+const tropas = [['obrero'],['explorador'],['especial'],['infanteria','Infantería'],['canon','Artillería'],['aereo','Bombardero'],['pesado','Destructor']];
+
+function reanimar(el){ el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra'); }
+function elegir(i){
+  const f = F[i];
+  $('facultades').style.setProperty('--c', f.c);
+  $('selector').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected', i===j));
+  $('edificio').src = `img/edificio-${f.id}.webp`; $('edificio').alt = 'Edificio de la ' + f.s; reanimar($('edificio'));
+  $('marca').textContent = f.s; $('carrera').textContent = f.n; $('lema').textContent = f.l;
+  $('rasgos').innerHTML = f.r.map(t=>`<li>${t}</li>`).join('');
+  $('habilidad').textContent = f.h; $('efecto').textContent = f.e;
+  $('tropa').innerHTML = tropas.map((t,j)=>{
+    const nombre = j < 3 ? f.u[j] : t[1];
+    return `<figure><img src="img/${f.id}-${t[0]}.webp" alt=""><figcaption>${nombre}</figcaption></figure>`;
+  }).join('');
+}
+function mostrar(i){
+  const f = F[i], img = $('visor').querySelector('img');
+  img.src = `img/base-${f.id}.jpg`; img.alt = 'Base de la ' + f.s; reanimar(img);
+  $('visor').querySelector('span').textContent = f.n;
+  $('tira').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed', i===j));
+}
+F.forEach((f,i)=>{
+  const a = document.createElement('button');
+  a.style.setProperty('--de', f.c);
+  a.innerHTML = `<img src="img/edificio-${f.id}.webp" alt=""><span>${f.s}</span>`;
+  a.onclick = ()=>{ elegir(i); $('facultades').scrollIntoView(); };
+  $('fila').append(a);
+  const b = document.createElement('button');
+  b.role = 'tab'; b.textContent = f.s; b.onclick = ()=>elegir(i);
+  $('selector').append(b);
+  const m = document.createElement('button');
+  m.innerHTML = `<img src="img/base-${f.id}.jpg" alt="Base de la ${f.s}" loading="lazy">`;
+  m.onclick = ()=>mostrar(i);
+  $('tira').append(m);
+});
+elegir(0); mostrar(6);
+const barra = document.querySelector('nav');
+const abrir = si => { barra.classList.toggle('abierto', si); $('menu').setAttribute('aria-expanded', si); };
+$('menu').onclick = ()=>abrir(!barra.classList.contains('abierto'));
+$('enlaces').onclick = ()=>abrir(false);
+addEventListener('keydown', e=>{ if(e.key==='Escape') abrir(false); });
+$('visor').onclick = ()=>{ $('grande').firstElementChild.src = $('visor').querySelector('img').src; $('grande').showModal(); };
+$('grande').onclick = ()=>$('grande').close();
+</script>
+</body>
+</html>
