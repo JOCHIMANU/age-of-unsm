@@ -66,11 +66,13 @@ nav .l:hover{border-color:var(--oro)}
 .texto li{padding:12px 0;border-top:1px solid #f1ebdd26}
 .poder{margin-top:20px;padding:4px 0 4px 22px;border-left:4px solid var(--oro)}
 .poder b{display:block;font:600 25px Serif4,Georgia,serif}
-.tropa{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:46px;background:linear-gradient(#f1ebdd55,#f1ebdd55) 0 130px/100% 1px no-repeat}
-.tropa figure{text-align:center}
-.tropa img{height:130px;width:100%;object-fit:contain;object-position:bottom;padding:0 8px;filter:drop-shadow(0 8px 6px #000a);transition:transform .25s}
-.tropa figure:hover img{transform:translateY(-10px)}
-.tropa figcaption{font-size:14px;margin-top:14px;line-height:1.3;color:var(--niebla)}
+/* Las unidades de la facultad desfilan sin parar; la lista va dos veces para que no se note el salto. */
+.tropa{margin-top:46px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000);mask-image:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000)}
+.desfile{display:flex;width:max-content;padding:14px 0 6px;background:linear-gradient(#f1ebdd55,#f1ebdd55) left bottom/100% 1px no-repeat;animation:desfilar 48s linear infinite}
+.tropa:hover .desfile{animation-play-state:paused}
+@keyframes desfilar{to{transform:translateX(-50%)}}
+.desfile img{flex:none;width:190px;height:140px;object-fit:contain;object-position:bottom;padding:0 14px;filter:drop-shadow(0 8px 6px #000a);transition:transform .25s}
+.desfile img:hover{transform:translateY(-10px) scale(1.06)}
 
 .modos{padding:120px var(--lado) 0}
 .victorias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:54px;border-top:1px solid var(--oro);border-bottom:1px solid #f1ebdd26}
@@ -117,8 +119,18 @@ dialog img{max-height:92vh}
 .final>.aviso{margin:28px auto 0;max-width:62ch;font-size:14px;color:var(--niebla)}
 .aviso a{text-decoration:underline}
 .final ol{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 44px;margin-top:46px;padding-left:20px;color:var(--niebla);font-size:15px}
-footer{padding:44px var(--lado);border-top:1px solid #f1ebdd26;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--niebla)}
-footer b{font:600 18px Serif4,Georgia,serif;letter-spacing:.08em;color:var(--oro-luz)}
+footer{padding:72px var(--lado) 30px;background:#030b07;border-top:3px solid var(--oro);font-size:15px;color:var(--niebla)}
+.pie{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:40px;padding-bottom:48px}
+.pie b,footer h4{font:600 18px Serif4,Georgia,serif;color:var(--oro-luz)}
+.pie b{display:block;font-size:26px;letter-spacing:.08em;margin-bottom:12px}
+footer p{max-width:44ch}
+footer h4{margin-bottom:14px}
+.pie ul{list-style:none}.pie li{padding:5px 0}
+footer a:hover{color:#fff;text-decoration:underline}
+.firma{display:flex;align-items:center;gap:14px;margin-top:26px;color:var(--hueso);font:600 15px Serif4,Georgia,serif;letter-spacing:.14em}
+.firma img{width:44px}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 40px;padding-top:24px;border-top:1px solid #f1ebdd26;font-size:13px}
+.legal p{max-width:80ch}
 
 @media(max-width:940px){
  nav{gap:14px}.menu{display:block}
@@ -128,8 +140,8 @@ footer b{font:600 18px Serif4,Georgia,serif;letter-spacing:.08em;color:var(--oro
  .duelo{grid-template-columns:minmax(0,1fr);min-height:0}
  .figura{min-height:300px}
  .fila{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
- .tropa{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:26px;background:none}
- .tropa img{height:100px}
+ .desfile img{width:140px;height:104px;padding:0 10px}
+ .pie{grid-template-columns:repeat(2,minmax(0,1fr))}.pie>div:first-child{grid-column:1/-1}
  .partida ol{grid-template-columns:minmax(0,1fr);gap:44px}
  .partida li{border-top:1px solid #d9a44155}
  .partida ol{border:0}
@@ -137,7 +149,7 @@ footer b{font:600 18px Serif4,Georgia,serif;letter-spacing:.08em;color:var(--oro
  .victorias{grid-template-columns:minmax(0,1fr)}.victorias article{padding:30px 0}.victorias article+article{border-left:0;border-top:1px solid #f1ebdd26}
 }
 @media(max-width:420px){nav .marca{font-size:17px}nav{gap:10px}.btn.chico{padding:7px 12px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.tropa{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -159,7 +171,7 @@ footer b{font:600 18px Serif4,Georgia,serif;letter-spacing:.08em;color:var(--oro
   <div class="lema">
     <h1>AGE OF UNSM</h1>
     <p>Siete facultades se disputan la selva de San Martín. Levanta la tuya, sube de ciclo y conquista a las demás.</p>
-    <div><a class="btn" href="#descarga">Descargar para Windows</a><small>Gratis, versión alfa 0.7.0</small></div>
+    <div><a class="btn" href="#descarga">Descargar para Windows</a><small>Gratis, versión alfa 0.8.0</small></div>
   </div>
   <div class="fila" id="fila" aria-label="Elige tu facultad"></div>
 </header>
@@ -230,7 +242,27 @@ footer b{font:600 18px Serif4,Georgia,serif;letter-spacing:.08em;color:var(--oro
   <p class="aviso"><a href="https://github.com/JOCHIMANU/age-of-unsm/releases/latest/download/AGE-OF-UNSM.zip">O descarga el ZIP, sin instalación</a></p>
 </section>
 
-<footer><b>AGE OF UNSM</b><span>Versión alfa 0.7.0</span><span>Proyecto estudiantil independiente ambientado en la Universidad Nacional de San Martín. No es un producto oficial de la universidad.</span></footer>
+<footer>
+  <div class="pie">
+    <div>
+      <b>AGE OF UNSM</b>
+      <p>Estrategia en tiempo real en la selva de San Martín. Siete facultades, cuatro mapas y un décimo ciclo por conquistar.</p>
+      <div class="firma"><img src="img/estudio.webp" alt="">JOSHIMANU STUDIOS</div>
+    </div>
+    <div>
+      <h4>El juego</h4>
+      <ul><li><a href="#facultades">Facultades</a></li><li><a href="#modos">Modos</a></li><li><a href="#galeria">Galería</a></li><li><a href="#como">Cómo se juega</a></li></ul>
+    </div>
+    <div>
+      <h4>Descarga</h4>
+      <ul><li><a href="#descarga">Instalador para Windows</a></li><li><a href="https://github.com/JOCHIMANU/age-of-unsm/releases">Todas las versiones</a></li><li>Versión alfa 0.8.0</li></ul>
+    </div>
+  </div>
+  <div class="legal">
+    <p>Proyecto estudiantil independiente ambientado en la Universidad Nacional de San Martín. No es un producto oficial de la universidad.</p>
+    <p>© 2026 JOSHIMANU STUDIOS</p>
+  </div>
+</footer>
 
 <dialog id="grande"><img alt=""></dialog>
 
@@ -259,7 +291,7 @@ const F = [
   r:['Chacras en cualquier lugar, que se resiembran desde el almacén de comida.','El agrónomo mejora las chacras y replanta árboles; el motocarguero acarrea la carga.','Debilidad: subir de ciclo le tarda 20 % más.'],
   h:'Sequía',e:'Durante 60 s todos los enemigos recolectan comida a la mitad, estén donde estén.',u:['Sembrador','Motocarguero','Agrónomo']}
 ];
-const tropas = [['obrero'],['explorador'],['especial'],['infanteria','Infantería'],['canon','Artillería'],['aereo','Bombardero'],['pesado','Destructor']];
+const tropas = [['obrero'],['explorador'],['especial'],['estudiante','Estudiante'],['medico','Médico'],['decano','Decano'],['infanteria','Infantería'],['canon','Artillería'],['antiaereo','Antiaéreo'],['tactico','Dron táctico'],['aereo','Bombardero'],['pesado','Destructor'],['grua','Grúa'],['pesquero','Pesquero'],['naval','Destructor naval'],['navalaa','Antiaéreo naval']];
 
 function reanimar(el){ el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra'); }
 function elegir(i){
@@ -270,10 +302,8 @@ function elegir(i){
   $('marca').textContent = f.s; $('carrera').textContent = f.n; $('lema').textContent = f.l;
   $('rasgos').innerHTML = f.r.map(t=>`<li>${t}</li>`).join('');
   $('habilidad').textContent = f.h; $('efecto').textContent = f.e;
-  $('tropa').innerHTML = tropas.map((t,j)=>{
-    const nombre = j < 3 ? f.u[j] : t[1];
-    return `<figure><img src="img/${f.id}-${t[0]}.webp" alt=""><figcaption>${nombre}</figcaption></figure>`;
-  }).join('');
+  const unidades = oculta => tropas.map((t,j)=>`<img src="img/${f.id}-${t[0]}.webp" alt="${oculta ? '' : j < 3 ? f.u[j] : t[1]}">`).join('');
+  $('tropa').innerHTML = `<div class="desfile">${unidades(false)}${unidades(true)}</div>`;
 }
 function mostrar(i){
   const f = F[i], img = $('visor').querySelector('img');
