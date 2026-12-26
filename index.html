@@ -23,7 +23,13 @@ nav{position:fixed;inset:0 0 auto;z-index:20;height:68px;display:flex;align-item
 nav .marca{margin-right:auto;font:600 21px Serif4,Georgia,serif;letter-spacing:.08em;color:var(--oro-luz)}
 nav .l{font-weight:600;font-size:15.5px;color:#fff;padding:6px 0;border-bottom:2px solid transparent}
 nav .l:hover{border-color:var(--oro)}
-.menu{display:none;font-weight:600;font-size:15px;color:#fff;border:1px solid #f1ebdd55;border-radius:3px;padding:7px 14px}
+.menu{display:none;place-content:center;gap:5px;width:42px;height:40px;border:1px solid #f1ebdd40;border-radius:3px}
+.menu i{display:block;width:20px;height:2px;background:var(--hueso);transition:transform .25s,opacity .2s}
+.abierto .menu{border-color:var(--oro)}
+.abierto .menu i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.abierto .menu i:nth-child(2){opacity:0}
+.abierto .menu i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.extra{display:none}
 .btn{display:inline-block;background:var(--oro);color:#1d1303;font-weight:700;padding:17px 34px;border-radius:3px;outline:1px solid var(--oro);outline-offset:4px;transition:background .2s,outline-offset .2s}
 .btn:hover{background:var(--oro-luz);outline-offset:6px}
 .enlaces{display:contents}
@@ -31,7 +37,7 @@ nav .l:hover{border-color:var(--oro)}
 
 .portada{min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;padding-top:68px}
 .fondo{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.fondo img{width:100%;height:100%;object-fit:cover;animation:acercar 14s cubic-bezier(.2,.6,.3,1) both}
+.fondo img{width:100%;height:100%;object-fit:cover;object-position:92% 35%;animation:acercar 14s cubic-bezier(.2,.6,.3,1) both}
 @keyframes acercar{from{transform:scale(1.16)}to{transform:scale(1.04)}}
 .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05120df0,#05120da0 40%,#05120d00 72%),linear-gradient(0deg,var(--selva) 2%,#05120d00 45%)}
 .lema{flex:1;display:flex;flex-direction:column;justify-content:center;padding:44px var(--lado) 20px}
@@ -84,11 +90,10 @@ svg.emblema{max-width:300px}
 .monumentos img{flex:1 1 0;min-width:0;max-width:33%;height:100%;object-fit:contain;object-position:bottom}
 .victorias h3{font-size:30px;margin:24px 0 10px}
 .victorias p{color:var(--niebla);max-width:34ch}
-.modos ul{list-style:none;margin-top:30px}
-.modos li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #f1ebdd1f}
-.modos li b{font:600 22px Serif4,Georgia,serif}
-.modos li span{color:var(--niebla);text-align:right}
-.modos li.pronto b,.modos li.pronto span{color:#f1ebdd6b}
+.mas{text-align:center;padding:38px 0 0}
+.mas p{max-width:46ch;margin:0 auto;text-wrap:balance}
+.mas b{color:var(--oro-luz)}
+.mas .pronto{margin-top:12px;font-size:15px;color:var(--niebla)}
 .campo{padding:120px 0 0}
 .campo header{padding:0 var(--lado) 44px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
 .campo header p{max-width:44ch;color:var(--niebla)}
@@ -100,6 +105,20 @@ svg.emblema{max-width:300px}
 .tira button:hover{opacity:.85}
 .tira button[aria-pressed=true]{opacity:1;border-color:var(--oro)}
 .tira img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.pasar,.puntos,.en-cel{display:none}
+/* Celular: las bases se pasan con el dedo; asoma la siguiente. */
+@media(max-width:700px){
+ .visor,.tira,.en-pc{display:none}
+ .en-cel{display:inline}
+ .pasar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--lado);scrollbar-width:none;overscroll-behavior-x:contain}
+ .pasar::-webkit-scrollbar{display:none}
+ .pasar button{flex:0 0 100%;scroll-snap-align:center;text-align:center}
+ .pasar img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid #f1ebdd33;border-radius:4px}
+ .pasar b{display:block;min-height:2.6em;margin-top:12px;font:600 19px/1.3 Serif4,Georgia,serif;text-wrap:balance}
+ .puntos{display:flex;justify-content:center;gap:12px;padding-top:8px}
+ .puntos i{width:8px;height:8px;transform:rotate(45deg);background:#f1ebdd40;transition:background .2s,transform .2s}
+ .puntos i.on{background:var(--c,var(--oro));transform:rotate(45deg) scale(1.35)}
+}
 dialog{margin:auto;max-width:96vw;border:1px solid var(--oro);background:#000;cursor:zoom-out}
 dialog::backdrop{background:#000e}
 dialog img{max-height:92vh}
@@ -111,6 +130,21 @@ dialog img{max-height:92vh}
 .partida h3{font-size:30px;margin:14px 0 10px}
 .partida li p{color:var(--niebla);max-width:30ch}
 .partida>p{margin-top:54px;font:600 clamp(19px,2vw,27px)/1.4 Serif4,Georgia,serif;max-width:46ch}
+
+.novedades{padding:110px var(--lado);background:var(--hondo)}
+.novedades details{margin-top:18px;border-top:1px solid #f1ebdd30;max-width:900px}
+.novedades h2+details{margin-top:48px;border-top-color:var(--oro)}
+.novedades summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:22px 0;list-style:none}
+.novedades summary::-webkit-details-marker{display:none}
+.novedades summary::after{content:"+";margin-left:auto;color:var(--oro-luz);font-size:26px;line-height:1}
+.novedades details[open] summary::after{content:"\2212"}
+.novedades summary b{font:600 clamp(24px,2.6vw,34px) Serif4,Georgia,serif}
+.novedades summary time{color:var(--niebla);font-size:15px}
+.novedades ul{list-style:none;padding-bottom:22px}
+.novedades .antes>summary{color:var(--oro-luz);font-weight:600}
+.novedades .antes>details:first-of-type{margin-top:0}
+.novedades li{padding:8px 0 8px 22px;position:relative;color:var(--niebla);max-width:68ch}
+.novedades li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;background:var(--oro);transform:rotate(45deg)}
 
 .final{position:relative;text-align:center;padding:150px var(--lado) 130px;background:linear-gradient(#05120de0,#05120db8,#05120df2),url(img/base-fdcp.jpg) center/cover}
 .final h2{font-size:clamp(46px,8vw,120px)}
@@ -133,12 +167,24 @@ footer a:hover{color:#fff;text-decoration:underline}
 .legal p{max-width:80ch}
 
 @media(max-width:940px){
- nav{gap:14px}.menu{display:block}
- nav .enlaces{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#05120dfc;border-bottom:1px solid var(--oro);padding:6px var(--lado) 14px}
- nav.abierto .enlaces{display:flex}
- nav .l{padding:13px 0;font-size:17px}
+ nav{gap:12px}.menu{display:grid}
+ nav .enlaces{display:flex;position:absolute;left:0;right:0;top:100%;height:calc(100svh - 68px);overflow-y:auto;flex-direction:column;padding:10px var(--lado) 28px;
+  background:radial-gradient(120% 60% at 100% 0,#c4622d38,transparent 70%),linear-gradient(#071a12,var(--selva));
+  visibility:hidden;opacity:0;transform:translateY(-14px);transition:opacity .22s,transform .22s,visibility .22s}
+ nav.abierto .enlaces{visibility:visible;opacity:1;transform:none}
+ nav .l{display:flex;align-items:center;justify-content:space-between;padding:17px 2px;font:600 27px Serif4,Georgia,serif;border-bottom:1px solid #f1ebdd1f}
+ nav .l::after{content:"";width:9px;height:9px;border:1px solid var(--oro);transform:rotate(45deg)}
+ nav .l:hover,nav .l:active{color:var(--oro-luz);border-color:var(--oro)}
+ nav .l:active::after{background:var(--oro)}
+ nav .enlaces .extra{display:block;margin-top:auto;padding-top:30px;text-align:center}
+ .extra .btn{display:block}
+ .extra .colores{display:flex;justify-content:center;gap:14px;margin:28px 0 14px}
+ .extra .colores i{width:11px;height:11px;transform:rotate(45deg)}
+ .extra .estudio{font:600 13px Serif4,Georgia,serif;letter-spacing:.2em;color:var(--niebla)}
+ body:has(nav.abierto){overflow:hidden}
  .duelo{grid-template-columns:minmax(0,1fr);min-height:0}
  .figura{min-height:300px}
+ nav .menu{order:2}
  .fila{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
  .desfile img{width:140px;height:104px;padding:0 10px}
  .pie{grid-template-columns:repeat(2,minmax(0,1fr))}.pie>div:first-child{grid-column:1/-1}
@@ -147,6 +193,22 @@ footer a:hover{color:#fff;text-decoration:underline}
  .partida ol{border:0}
  .tira{grid-template-columns:repeat(4,minmax(0,1fr))}
  .victorias{grid-template-columns:minmax(0,1fr)}.victorias article{padding:30px 0}.victorias article+article{border-left:0;border-top:1px solid #f1ebdd26}
+}
+/* Celular en vertical: el título queda en el cielo, el monumento libre al centro y el botón abajo. */
+@media(max-aspect-ratio:1/1){
+ .fondo{bottom:auto;height:100svh}
+ .fondo img{object-position:center bottom;animation:none}
+ .fondo::after{background:linear-gradient(180deg,#05120d99,#05120d00 30%,#05120d00 52%,#05120de6 76%,var(--selva) 98%)}
+ .lema{flex:none;min-height:calc(100svh - 68px);justify-content:flex-start;align-items:center;text-align:center;padding-top:28px}
+ .lema p{margin:auto 0 22px}
+ .lema div{justify-content:center}
+}
+/* Modos apilados: emblema y texto centrados. */
+@media(max-width:940px){
+ .victorias article{text-align:center}
+ .victorias svg.emblema{width:auto;max-width:100%;margin:0 auto}
+ .victorias .monumentos{justify-content:center}
+ .victorias p{margin:0 auto}
 }
 @media(max-width:420px){nav .marca{font-size:17px}nav{gap:10px}.btn.chico{padding:7px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.tropa{overflow-x:auto}}
@@ -161,17 +223,23 @@ footer a:hover{color:#fff;text-decoration:underline}
     <a class="l" href="#modos">Modos</a>
     <a class="l" href="#galeria">Galería</a>
     <a class="l" href="#como">Cómo se juega</a>
+    <a class="l" href="#novedades">Novedades</a>
+    <div class="extra">
+      <a class="btn" href="#descarga">Descargar para Windows</a>
+      <div class="colores" aria-hidden="true"><i style="background:#993df0"></i><i style="background:#ff850f"></i><i style="background:#6bd1ff"></i><i style="background:#f5bd29"></i><i style="background:#2e6bf5"></i><i style="background:#c2a8e6"></i><i style="background:#38b83d"></i></div>
+      <div class="estudio">JOSHIMANU STUDIOS</div>
+    </div>
   </div>
-  <button class="menu" id="menu" aria-expanded="false" aria-controls="enlaces">Menú</button>
+  <button class="menu" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="enlaces"><i></i><i></i><i></i></button>
   <a class="btn chico" href="#descarga">Descargar</a>
 </nav>
 
 <header class="portada" id="inicio">
-  <div class="fondo"><img src="img/base-fca.jpg" alt=""></div>
+  <div class="fondo"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada-vertical.jpg"><img src="img/portada.jpg" alt=""></picture></div>
   <div class="lema">
     <h1>AGE OF UNSM</h1>
     <p>Siete facultades se disputan la selva de San Martín. Levanta la tuya, sube de ciclo y conquista a las demás.</p>
-    <div><a class="btn" href="#descarga">Descargar para Windows</a><small>Gratis, versión alfa 0.8.0</small></div>
+    <div><a class="btn" href="#descarga">Descargar para Windows</a><small>Gratis, versión alfa 0.8.1</small></div>
   </div>
   <div class="fila" id="fila" aria-label="Elige tu facultad"></div>
 </header>
@@ -200,26 +268,25 @@ footer a:hover{color:#fff;text-decoration:underline}
       <path d="M66 28H52c0 22 8 34 22 36M134 28h14c0 22-8 34-22 36" fill="none" stroke="#e3b04b" stroke-width="7"/>
       <path fill="#c4902f" d="M68 126h64v14H68z"/>
       <text x="100" y="64" text-anchor="middle" font-family="Serif4,Georgia,serif" font-size="30" font-weight="600" fill="#1a1406">1.º</text>
-    </svg><h3>Estándar</h3><p>Guerra hasta el final: gana la facultad que elimine a todas las demás.</p></article>
+    </svg><h3>Estándar</h3><p>Sin tregua ni empates. Arrasa las bases rivales y que en toda la selva quede en pie una sola bandera: la tuya.</p></article>
     <article><svg class="emblema" preserveAspectRatio="xMinYMax meet" viewBox="0 0 274 150" role="img" aria-label="Escalera de los diez ciclos">
       <g text-anchor="middle" font-family="Serif4,Georgia,serif" font-size="12" fill="#f1ebdd"><rect x="4" y="112" width="22" height="20" rx="2" fill="rgb(70,92,62)"/><text x="15" y="146">1</text><rect x="31" y="102" width="22" height="30" rx="2" fill="rgb(83,100,63)"/><text x="42" y="146">2</text><rect x="58" y="92" width="22" height="40" rx="2" fill="rgb(96,108,64)"/><text x="69" y="146">3</text><rect x="85" y="82" width="22" height="50" rx="2" fill="rgb(109,116,65)"/><text x="96" y="146">4</text><rect x="112" y="72" width="22" height="60" rx="2" fill="rgb(122,124,66)"/><text x="123" y="146">5</text><rect x="139" y="62" width="22" height="70" rx="2" fill="rgb(135,132,67)"/><text x="150" y="146">6</text><rect x="166" y="52" width="22" height="80" rx="2" fill="rgb(148,140,68)"/><text x="177" y="146">7</text><rect x="193" y="42" width="22" height="90" rx="2" fill="rgb(161,148,69)"/><text x="204" y="146">8</text><rect x="220" y="32" width="22" height="100" rx="2" fill="rgb(174,156,70)"/><text x="231" y="146">9</text><rect x="247" y="22" width="22" height="110" rx="2" fill="#e3b04b"/><text x="258" y="146">10</text></g>
       <path d="M258 22V2" stroke="#f1ebdd" stroke-width="2"/><path fill="#e3b04b" d="M258 2l-22 6 22 7z"/>
-    </svg><h3>Carrera de 10 ciclos</h3><p>Gana quien llegue primero al décimo ciclo. Cada ciclo pide sus propios edificios.</p></article>
-    <article><div class="emblema monumentos" role="img" aria-label="Monumentos de las facultades"><img src="img/monumento-fce.webp" alt=""><img src="img/monumento-fdcp.webp" alt=""><img src="img/monumento-fca.webp" alt=""></div><h3>Construcción de monumentos</h3><p>Gana quien termine antes el monumento de su facultad y lo defienda.</p></article>
+    </svg><h3>Carrera de 10 ciclos</h3><p>El reloj corre y nadie espera al que jala. Estudia, construye y llega al décimo ciclo antes de que otra facultad te quite el título.</p></article>
+    <article><div class="emblema monumentos" role="img" aria-label="Monumentos de las facultades"><img src="img/monumento-fce.webp" alt=""><img src="img/monumento-fdcp.webp" alt=""><img src="img/monumento-fca.webp" alt=""></div><h3>Construcción de monumentos</h3><p>Levanta el orgullo de tu facultad piedra por piedra. Termínalo primero y defiéndelo, porque todos querrán verlo caer.</p></article>
   </div>
-  <ul>
-    <li><b>Tutorial</b><span>Una partida corta y guiada para aprender lo básico.</span></li>
-    <li><b>Partida guardada</b><span>Guarda tu partida y sigue después.</span></li>
-    <li class="pronto"><b>Campañas</b><span>Próximamente</span></li>
-    <li class="pronto"><b>Multijugador</b><span>Próximamente</span></li>
-    <li class="pronto"><b>Partida personalizada</b><span>Próximamente</span></li>
-  </ul>
+  <div class="mas">
+    <p><b>¿Primera vez?</b> El tutorial te enseña lo básico en una partida corta.</p>
+    <p class="pronto">Próximamente: campañas, multijugador y partida personalizada.</p>
+  </div>
 </section>
 
 <section class="campo" id="galeria">
-  <header><h2>Así se ve en el campo</h2><p>Las bases de las siete facultades dentro del juego. Elige una abajo y tócala para verla a pantalla completa.</p></header>
+  <header><h2>Así se ve en el campo</h2><p>Las bases de las siete facultades dentro del juego. <span class="en-pc">Elige una abajo y tócala para verla a pantalla completa.</span><span class="en-cel">Desliza para recorrerlas y toca una para verla a pantalla completa.</span></p></header>
   <button class="visor" id="visor" aria-label="Ver en grande"><img alt=""><span></span></button>
   <div class="tira" id="tira"></div>
+  <div class="pasar" id="pasar"></div>
+  <div class="puntos" id="puntos" aria-hidden="true"></div>
 </section>
 
 <section class="partida" id="como">
@@ -231,6 +298,112 @@ footer a:hover{color:#fff;text-decoration:underline}
     <li><h3>Vence</h3><p>Conquista las facultades rivales o gana levantando tu monumento.</p></li>
   </ol>
   <p>Cuatro mapas, Tarapoto, Moyobamba, Lamas y Rioja, contra un máximo de cinco rivales y en tres niveles de dificultad.</p>
+</section>
+
+<section class="novedades" id="novedades">
+  <h2>Novedades</h2>
+  <details open>
+    <summary><b>Alfa 0.8.1: ahora sí te enseñamos</b><time datetime="2026-12-26">26 de diciembre de 2026</time></summary>
+    <ul>
+      <li>Se arreglaron varios errores.</li>
+      <li>Se mejoró el rendimiento.</li>
+      <li>El tutorial señala con una flecha lo que toca hacer. Se acabó el «¿y dónde hago clic?».</li>
+      <li>Nueva lección de combate: caza un otorongo, resiste un ataque y mira cómo tu gente vuelve al trabajo.</li>
+      <li>En Zona, el botón abre la página del juego y hay otro para Instagram.</li>
+      <li>El cursor del juego ya no se vuelve blanco al volver de Zona, ni se asoma durante la presentación.</li>
+      <li>La página estrena portada con el atardecer de la UNSM y se ve mejor en el celular.</li>
+    </ul>
+  </details>
+  <details class="antes">
+    <summary>Ver versiones anteriores</summary>
+  <details>
+    <summary><b>Alfa 0.7.0: los exploradores hacen las paces</b><time datetime="2026-12-25">25 de diciembre de 2026</time></summary>
+    <ul>
+      <li>Se arreglaron varios errores.</li>
+      <li>Se mejoró el rendimiento.</li>
+      <li>Los exploradores ya no empiezan peleas: solo luchan entre ellos o si les hacen daño.</li>
+      <li>Resiembra una chacra agotada con clic derecho.</li>
+      <li>Música nueva: «Orillas del Mayo».</li>
+      <li>Los rivales por fin construyen dentro de sus muros, en vez de dejar las oficinas afuera.</li>
+      <li>Quien se refugia ya vuelve a trabajar, en vez de tomarse el resto del día.</li>
+      <li>Estrenamos instalador y esta página.</li>
+      <li>Entrada propia con el monograma JM y sonido de suspenso.</li>
+      <li>El otorongo es el icono del juego.</li>
+      <li>Exploradores armados: el mototaxi de Económicas lleva un copiloto con resortera.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><b>Alfa 0.6.0: nuevas facultades</b><time datetime="2026-12-24">24 de diciembre de 2026</time></summary>
+    <ul>
+      <li>Se arreglaron varios errores.</li>
+      <li>Se mejoró el rendimiento.</li>
+      <li>Llegan Derecho, Económicas, Medicina Humana y Ciencias Agrarias, cada una con su habilidad.</li>
+      <li>Primera sequía de la historia del juego: cortesía de los agrónomos.</li>
+      <li>Cazado el error que congelaba la partida.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><b>Alfa 0.5.0: habilidades por facultad y partidas guardadas</b><time datetime="2026-12-23">23 de diciembre de 2026</time></summary>
+    <ul>
+      <li>Se arreglaron varios errores.</li>
+      <li>Se mejoró el rendimiento.</li>
+      <li>Primeras habilidades: Hackeo, Obra de emergencia y Jornada de salud.</li>
+      <li>Ya puedes guardar tu partida y seguir después.</li>
+      <li>Los muros se trazan también en diagonal.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><b>Alfa 0.4.0: la selva cobra vida</b><time datetime="2026-12-22">22 de diciembre de 2026</time></summary>
+    <ul>
+      <li>Se arreglaron varios errores.</li>
+      <li>Se mejoró el rendimiento.</li>
+      <li>Aparecen los animales de caza y el otorongo, que caza de vuelta.</li>
+      <li>Cada ciudad tiene sus árboles, frutas y peces.</li>
+      <li>Primeros sonidos y música.</li>
+      <li>Los rivales aprenden a levantar murallas, y Tarapoto, Moyobamba, Lamas y Rioja estrenan una biblioteca abandonada y bodegas.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><b>Alfa 0.3.0: barcazas y ambulancias</b><time datetime="2026-12-21">21 de diciembre de 2026</time></summary>
+    <ul>
+      <li>Se arreglaron varios errores.</li>
+      <li>Se mejoró el rendimiento.</li>
+      <li>El número de versión aparece por primera vez en el menú.</li>
+      <li>Barcazas de Civil, ambulancias de Salud y un barco hospital.</li>
+      <li>Subir de ciclo se vuelve más exigente.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><b>Alfa 0.2.0: guerra por tierra, aire y mar</b><time datetime="2026-12-19">19 de diciembre de 2026</time></summary>
+    <ul>
+      <li>Se arreglaron varios errores.</li>
+      <li>Se mejoró el rendimiento.</li>
+      <li>Primer combate, con cuartel, base aérea, artillería pesada y puerto.</li>
+      <li>Los bots atacan por oleadas y también se pelean entre ellos.</li>
+      <li>Primer tutorial, árbol tecnológico y la tercera facultad: Ciencias de la Salud.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><b>Alfa 0.1.0: el camino al décimo ciclo</b><time datetime="2026-12-16">16 de diciembre de 2026</time></summary>
+    <ul>
+      <li>Se arreglaron varios errores.</li>
+      <li>Se mejoró el rendimiento.</li>
+      <li>Ya se puede ganar (y perder): llega la victoria por ciclos.</li>
+      <li>Nueva economía, con laboratorio, médico, ingeniero y decano.</li>
+      <li>Los trabajadores aprenden a caminar moviendo las piernas. Un gran día.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><b>Alfa 0.0.1: primeros pasos</b><time datetime="2026-12-13">13 de diciembre de 2026</time></summary>
+    <ul>
+      <li>Se arreglaron varios errores.</li>
+      <li>Se mejoró el rendimiento.</li>
+      <li>Del primer prototipo al primer respaldo del proyecto.</li>
+      <li>Los primeros trabajadores talan árboles y construyen.</li>
+      <li>Entran al mapa Moyobamba y Lamas, y el menú estrena cielo con nubes en movimiento.</li>
+    </ul>
+  </details>
+  </details>
 </section>
 
 <section class="final" id="descarga">
@@ -251,11 +424,11 @@ footer a:hover{color:#fff;text-decoration:underline}
     </div>
     <div>
       <h4>El juego</h4>
-      <ul><li><a href="#facultades">Facultades</a></li><li><a href="#modos">Modos</a></li><li><a href="#galeria">Galería</a></li><li><a href="#como">Cómo se juega</a></li></ul>
+      <ul><li><a href="#facultades">Facultades</a></li><li><a href="#modos">Modos</a></li><li><a href="#galeria">Galería</a></li><li><a href="#como">Cómo se juega</a></li><li><a href="#novedades">Novedades</a></li></ul>
     </div>
     <div>
       <h4>Descarga</h4>
-      <ul><li><a href="#descarga">Instalador para Windows</a></li><li><a href="https://github.com/JOCHIMANU/age-of-unsm/releases">Todas las versiones</a></li><li>Versión alfa 0.8.0</li></ul>
+      <ul><li><a href="#descarga">Instalador para Windows</a></li><li><a href="https://github.com/JOCHIMANU/age-of-unsm/releases">Todas las versiones</a></li><li>Versión alfa 0.8.1</li></ul>
     </div>
   </div>
   <div class="legal">
@@ -324,6 +497,11 @@ F.forEach((f,i)=>{
   m.innerHTML = `<img src="img/base-${f.id}.jpg" alt="Base de la ${f.s}" loading="lazy">`;
   m.onclick = ()=>mostrar(i);
   $('tira').append(m);
+  const d = document.createElement('button');
+  d.innerHTML = `<img src="img/base-${f.id}.jpg" alt="Base de la ${f.s}" loading="lazy"><b>${f.n}</b>`;
+  d.onclick = ()=>ampliar(d.querySelector('img').src);
+  $('pasar').append(d);
+  const pt = document.createElement('i'); pt.style.setProperty('--c', f.c); $('puntos').append(pt);
 });
 elegir(0); mostrar(6);
 const barra = document.querySelector('nav');
@@ -331,7 +509,13 @@ const abrir = si => { barra.classList.toggle('abierto', si); $('menu').setAttrib
 $('menu').onclick = ()=>abrir(!barra.classList.contains('abierto'));
 $('enlaces').onclick = ()=>abrir(false);
 addEventListener('keydown', e=>{ if(e.key==='Escape') abrir(false); });
-$('visor').onclick = ()=>{ $('grande').firstElementChild.src = $('visor').querySelector('img').src; $('grande').showModal(); };
+function ampliar(src){ $('grande').firstElementChild.src = src; $('grande').showModal(); }
+$('visor').onclick = ()=>ampliar($('visor').querySelector('img').src);
+function marcar(){
+  const paso = $('pasar').firstElementChild.offsetWidth + 12, i = Math.round($('pasar').scrollLeft / (paso || 1));
+  [...$('puntos').children].forEach((p,j)=>p.classList.toggle('on', i===j));
+}
+$('pasar').onscroll = marcar; marcar();
 $('grande').onclick = ()=>$('grande').close();
 </script>
 </body>
