@@ -6,6 +6,14 @@
 <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
 <title>AGE OF UNSM · Estrategia en la selva</title>
 <meta name="description" content="Juego de estrategia en tiempo real ambientado en la Universidad Nacional de San Martín.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ageofunsm.site/">
+<meta property="og:title" content="AGE OF UNSM · Estrategia en la selva">
+<meta property="og:description" content="Juego gratis de estrategia en tiempo real ambientado en la Universidad Nacional de San Martín.">
+<meta property="og:image" content="https://ageofunsm.site/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Serif4;src:url(img/serif.ttf);font-display:swap}
 :root{--selva:#05120d;--hondo:#0a1f17;--hueso:#f1ebdd;--niebla:#b4c0b3;--oro:#d9a441;--oro-luz:#f6d488;--c:#c4622d;--lado:clamp(20px,5.5vw,96px)}
@@ -94,6 +102,21 @@ svg.emblema{max-width:300px}
 .mas p{max-width:70ch;margin:0 auto;text-wrap:balance}
 .mas b{color:var(--oro-luz)}
 .mas .pronto{margin-top:12px;font-size:15px;color:var(--niebla)}
+.campana{padding:120px var(--lado) 0}
+.campana>p{margin-top:14px;max-width:60ch;color:var(--niebla)}
+.misiones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+.mision{display:flex;flex-direction:column;background:var(--hondo);border-top:3px solid var(--oro)}
+.mision img{width:100%;height:auto;aspect-ratio:900/460;object-fit:contain;padding:22px 22px 0;background:radial-gradient(60% 70% at 50% 62%,color-mix(in srgb,var(--m) 42%,transparent),transparent 100%);filter:drop-shadow(0 14px 10px #000a)}
+.mision div{padding:24px 30px 32px;border-top:1px solid #f1ebdd26}
+.mision h3{font-size:clamp(26px,2.6vw,36px);margin-bottom:10px}
+.mision p{color:var(--niebla);max-width:52ch}
+/* Misiones que aún no existen: un signo de interrogación y un candado. */
+.bloqueadas{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.bloqueadas li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 12px 24px;border:1px dashed #f1ebdd33;background:radial-gradient(80% 70% at 50% 30%,#0f2a1f,#05120d)}
+.bloqueadas b{font:600 clamp(56px,8vw,110px)/1 Serif4,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px #f1ebdd59}
+.bloqueadas h3{display:flex;align-items:center;gap:9px;font-size:clamp(17px,2vw,26px);margin-top:12px;color:#f1ebddb3}
+.bloqueadas svg{flex:none;width:.8em;height:.95em;fill:var(--oro)}
+.bloqueadas p{font-size:14px;color:var(--niebla)}
 .campo{padding:120px 0 0}
 .campo header{padding:0 var(--lado) 36px}
 .campo header p{max-width:100ch;margin-top:14px;color:var(--niebla)}
@@ -146,6 +169,14 @@ dialog img{max-height:92vh}
 .novedades li{padding:8px 0 8px 22px;position:relative;color:var(--niebla);max-width:68ch}
 .novedades li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;background:var(--oro);transform:rotate(45deg)}
 
+.requisitos{padding:90px var(--lado);background:var(--hondo)}
+.requisitos h2{font-size:clamp(30px,3.6vw,46px)}
+.equipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 60px;margin-top:40px;max-width:1000px}
+.equipos h3{font-size:25px;padding-bottom:12px;border-bottom:1px solid var(--oro)}
+.equipos dl{font-size:15.5px}
+.equipos dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid #f1ebdd1f}
+.equipos dt{color:var(--niebla)}
+.requisitos>p{margin-top:24px;font-size:14px;color:var(--niebla)}
 .final{position:relative;text-align:center;padding:150px var(--lado) 130px;background:linear-gradient(#05120de0,#05120db8,#05120df2),url(img/base-fdcp.jpg) center/cover}
 .final h2{font-size:clamp(46px,8vw,120px)}
 .final>p{margin:20px auto 44px;max-width:46ch}
@@ -166,6 +197,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 40px;padding-top:24px;border-top:1px solid #f1ebdd26;font-size:13px}
 .legal p{max-width:80ch}
 
+@media(max-width:1100px){nav{gap:20px}nav .l{white-space:nowrap}}
 @media(max-width:940px){
  nav{gap:12px}.menu{display:grid}
  nav .enlaces{display:flex;position:absolute;left:0;right:0;top:100%;height:calc(100svh - 68px);overflow-y:auto;flex-direction:column;padding:10px var(--lado) 28px;
@@ -189,6 +221,9 @@ footer a:hover{color:#fff;text-decoration:underline}
  .desfile img{width:140px;height:104px;padding:0 10px}
  .pie{grid-template-columns:repeat(2,minmax(0,1fr))}.pie>div:first-child{grid-column:1/-1}
  .partida ol{grid-template-columns:minmax(0,1fr);gap:44px}
+ .misiones,.equipos{grid-template-columns:minmax(0,1fr)}
+ .bloqueadas{gap:8px;margin-top:8px}
+ .mision{text-align:center}.mision div{padding:20px 20px 26px}.mision p{margin:0 auto}
  .partida li{border-top:1px solid #d9a44155}
  .partida ol{border:0}
  .tira{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -213,7 +248,7 @@ footer a:hover{color:#fff;text-decoration:underline}
  .partida li::before{left:50%;transform:translateX(-50%)}
  .partida li p{margin:0 auto}
 }
-@media(max-width:420px){nav .marca{font-size:17px}nav{gap:10px}.btn.chico{padding:7px 12px}}
+@media(max-width:420px){nav .marca{font-size:17px}nav{gap:10px}.btn.chico{padding:7px 12px}.bloqueadas h3{flex-direction:column;gap:6px;white-space:nowrap}.bloqueadas p{display:none}.equipos dl div{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.tropa{overflow-x:auto}}
 </style>
 </head>
@@ -224,6 +259,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <div class="enlaces" id="enlaces">
     <a class="l" href="#facultades">Facultades</a>
     <a class="l" href="#modos">Modos</a>
+    <a class="l" href="#campana">Campaña</a>
     <a class="l" href="#galeria">Galería</a>
     <a class="l" href="#como">Cómo se juega</a>
     <a class="l" href="#novedades">Novedades</a>
@@ -280,8 +316,28 @@ footer a:hover{color:#fff;text-decoration:underline}
   </div>
   <div class="mas">
     <p><b>¿Primera vez?</b> El tutorial te lleva por siete lecciones, desde dar órdenes hasta atacar.</p>
-    <p class="pronto">Próximamente: más misiones de campaña y multijugador.</p>
+    <p class="pronto">Próximamente: multijugador.</p>
   </div>
+</section>
+
+<section class="campana" id="campana">
+  <h2>Campaña</h2>
+  <p>Historias de la vida universitaria, para jugar solo y con sus propias reglas.</p>
+  <div class="misiones">
+    <article class="mision" style="--m:#d9a441">
+      <img src="img/campana-1.webp" alt="Postulantes de la primera misión" loading="lazy" width="900" height="460">
+      <div><h3>Misión 1: El ingreso</h3><p>Veinte postulantes entran al CPU y tú eres sus padres. Junta comida, materiales y dinero para que no se retiren antes del examen.</p></div>
+    </article>
+    <article class="mision" style="--m:#c4622d">
+      <img src="img/campana-2.webp" alt="Cachimbos vendiendo junto a un puesto" loading="lazy" width="900" height="460">
+      <div><h3>Misión 2: La fiesta de cachimbos</h3><p>Ya ingresaron y quieren celebrar. Dales un oficio, cuida los puestos de los rateros y junta para el local y la orquesta.</p></div>
+    </article>
+  </div>
+  <ul class="bloqueadas">
+    <li><b aria-hidden="true">?</b><h3><svg viewBox="0 0 16 19" aria-hidden="true"><path d="M8 0a5 5 0 0 0-5 5v3H1v11h14V8h-2V5a5 5 0 0 0-5-5zm0 2.5A2.5 2.5 0 0 1 10.500 5v3h-5V5A2.5 2.5 0 0 1 8 2.500z"/></svg>Misión 3</h3><p>Próximamente</p></li>
+    <li><b aria-hidden="true">?</b><h3><svg viewBox="0 0 16 19" aria-hidden="true"><path d="M8 0a5 5 0 0 0-5 5v3H1v11h14V8h-2V5a5 5 0 0 0-5-5zm0 2.5A2.5 2.5 0 0 1 10.500 5v3h-5V5A2.5 2.5 0 0 1 8 2.500z"/></svg>Misión 4</h3><p>Próximamente</p></li>
+    <li><b aria-hidden="true">?</b><h3><svg viewBox="0 0 16 19" aria-hidden="true"><path d="M8 0a5 5 0 0 0-5 5v3H1v11h14V8h-2V5a5 5 0 0 0-5-5zm0 2.5A2.5 2.5 0 0 1 10.500 5v3h-5V5A2.5 2.5 0 0 1 8 2.500z"/></svg>Misión 5</h3><p>Próximamente</p></li>
+  </ul>
 </section>
 
 <section class="campo" id="galeria">
@@ -441,6 +497,33 @@ footer a:hover{color:#fff;text-decoration:underline}
   <p class="aviso"><a href="https://github.com/JOCHIMANU/age-of-unsm/releases/latest/download/AGE-OF-UNSM.zip">O descarga el ZIP, sin instalación</a></p>
 </section>
 
+<section class="requisitos" id="requisitos">
+  <h2>Requisitos del sistema</h2>
+  <div class="equipos">
+    <div>
+      <h3>Mínimos</h3>
+      <dl>
+        <div><dt>Sistema</dt><dd>Windows 10 de 64 bits (21H1 o posterior)</dd></div>
+        <div><dt>Procesador</dt><dd>Doble núcleo, como un Intel Core i3</dd></div>
+        <div><dt>Memoria</dt><dd>4 GB de RAM</dd></div>
+        <div><dt>Gráficos</dt><dd>Compatible con DirectX 11, como una GeForce GT 710</dd></div>
+        <div><dt>Almacenamiento</dt><dd>1 GB libre</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Recomendados</h3>
+      <dl>
+        <div><dt>Sistema</dt><dd>Windows 10 u 11 de 64 bits</dd></div>
+        <div><dt>Procesador</dt><dd>Intel Core i5 o AMD Ryzen 5</dd></div>
+        <div><dt>Memoria</dt><dd>8 GB de RAM</dd></div>
+        <div><dt>Gráficos</dt><dd>GeForce GTX 1050 o superior</dd></div>
+        <div><dt>Almacenamiento</dt><dd>1 GB libre</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p>Son valores estimados. Si va lento, baja la calidad en Opciones.</p>
+</section>
+
 <footer>
   <div class="pie">
     <div>
@@ -450,11 +533,11 @@ footer a:hover{color:#fff;text-decoration:underline}
     </div>
     <div>
       <h4>El juego</h4>
-      <ul><li><a href="#facultades">Facultades</a></li><li><a href="#modos">Modos</a></li><li><a href="#galeria">Galería</a></li><li><a href="#como">Cómo se juega</a></li><li><a href="#novedades">Novedades</a></li></ul>
+      <ul><li><a href="#facultades">Facultades</a></li><li><a href="#modos">Modos</a></li><li><a href="#campana">Campaña</a></li><li><a href="#galeria">Galería</a></li><li><a href="#como">Cómo se juega</a></li><li><a href="#novedades">Novedades</a></li></ul>
     </div>
     <div>
       <h4>Descarga</h4>
-      <ul><li><a href="#descarga">Instalador para Windows</a></li><li><a href="https://github.com/JOCHIMANU/age-of-unsm/releases">Todas las versiones</a></li><li>Versión alfa 0.40.2</li></ul>
+      <ul><li><a href="#descarga">Instalador para Windows</a></li><li><a href="#requisitos">Requisitos</a></li><li><a href="https://github.com/JOCHIMANU/age-of-unsm/releases">Todas las versiones</a></li><li>Versión alfa 0.40.2</li></ul>
     </div>
   </div>
   <div class="legal">
