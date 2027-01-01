@@ -105,7 +105,7 @@ svg.emblema{max-width:300px}
 .mas{text-align:center;padding:38px 0 0}
 .mas p{max-width:70ch;margin:0 auto;text-wrap:balance}
 .mas b{color:var(--oro-luz)}
-.mas .pronto{margin-top:12px;font-size:15px;color:var(--niebla)}
+.mas p+p{margin-top:12px}
 .campana{padding:120px var(--lado) 0}
 .campana>p{margin-top:14px;max-width:60ch;color:var(--niebla)}
 .misiones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
@@ -286,7 +286,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <div class="lema">
     <h1>AGE OF UNSM</h1>
     <p>Siete facultades se disputan la selva de San Martín. Levanta la tuya, sube de ciclo y conquista a las demás.</p>
-    <div><a class="btn" href="#descarga">Descargar para Windows</a><small>Gratis, versión alfa 0.59.2</small></div>
+    <div><a class="btn" href="#descarga">Descargar para Windows</a><small>Gratis, versión 1.0.0</small></div>
   </div>
   <div class="fila" id="fila" aria-label="Elige tu facultad"></div>
 </header>
@@ -324,7 +324,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   </div>
   <div class="mas">
     <p><b>¿Primera vez?</b> El tutorial te lleva por siete lecciones, desde dar órdenes hasta atacar.</p>
-    <p class="pronto">Próximamente: multijugador.</p>
+    <p><b>¿Con un amigo?</b> Enfréntense uno contra uno en la misma red wifi, sin internet.</p>
   </div>
 </section>
 
@@ -364,11 +364,23 @@ footer a:hover{color:#fff;text-decoration:underline}
     <li><h3>Sube de ciclo</h3><p>Cada ciclo abre estructuras, unidades, mejoras y la habilidad de tu facultad.</p></li>
     <li><h3>Vence</h3><p>Conquista las facultades rivales o gana levantando tu monumento.</p></li>
   </ol>
-  <p>Cuatro mapas, Tarapoto, Moyobamba, Lamas y Rioja, contra un máximo de cinco rivales y en tres niveles de dificultad.</p>
+  <p>Cuatro mapas, Tarapoto, Moyobamba, Lamas y Rioja, contra un máximo de cinco rivales del ordenador en tres niveles de dificultad, o contra otra persona por red local.</p>
 </section>
 
 <section class="novedades" id="novedades">
   <h2>Novedades</h2>
+  <details>
+    <summary><b>Versión 1.0.0: llega el multijugador</b><time datetime="2027-01-01">1 de enero de 2027</time></summary>
+    <ul>
+      <li>Se arreglaron varios errores.</li>
+      <li>Se mejoró el rendimiento.</li>
+      <li>Se agregó el multijugador por red local para dos jugadores.</li>
+      <li>Se agregó la sala de partida, con «Listo» y cuenta regresiva.</li>
+      <li>Se agregó la partida en red sin pausas, con menú y árbol tecnológico disponibles.</li>
+    </ul>
+  </details>
+  <details class="antes">
+    <summary>Ver versiones anteriores</summary>
   <details>
     <summary><b>Alfa 0.59.2: facultades, campaña y lugares rediseñados</b><time datetime="2026-12-31">31 de diciembre de 2026</time></summary>
     <ul>
@@ -381,8 +393,6 @@ footer a:hover{color:#fff;text-decoration:underline}
       <li>Se equilibraron los costos y la población de las unidades.</li>
     </ul>
   </details>
-  <details class="antes">
-    <summary>Ver versiones anteriores</summary>
   <details>
     <summary><b>Alfa 0.45.0: nuevos gráficos y estructuras de facultad</b><time datetime="2026-12-30">30 de diciembre de 2026</time></summary>
     <ul>
@@ -522,10 +532,11 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 <section class="final" id="descarga">
   <h2>Entra a la selva</h2>
-  <p>Para un jugador, en Windows. No necesitas internet ni crear una cuenta.</p>
+  <p>Para jugar solo o de a dos, en Windows. No necesitas internet ni crear una cuenta.</p>
   <a class="btn" href="https://github.com/JOCHIMANU/age-of-unsm/releases/latest/download/AGE-OF-UNSM-Instalador.exe">Descargar instalador <span id="peso">(220 MB)</span></a>
   <ol><li>Abre el instalador</li><li>Acepta los términos y elige la carpeta</li><li>Juega desde el acceso directo</li></ol>
   <p class="aviso">El instalador todavía no tiene firma digital, así que Windows puede mostrar «Windows protegió su PC». Si lo descargaste de esta página, pulsa «Más información» y luego «Ejecutar de todas formas».</p>
+  <p class="aviso">Para el multijugador, las dos computadoras necesitan la misma versión. Si Windows pregunta, permite que el juego use la red.</p>
   <p class="aviso"><a href="https://github.com/JOCHIMANU/age-of-unsm/releases/latest/download/AGE-OF-UNSM.zip">O descarga el ZIP, sin instalación</a></p>
 </section>
 
@@ -569,7 +580,7 @@ footer a:hover{color:#fff;text-decoration:underline}
     </div>
     <div>
       <h4>Descarga</h4>
-      <ul><li><a href="#descarga">Instalador para Windows</a></li><li><a href="#requisitos">Requisitos</a></li><li><a href="https://github.com/JOCHIMANU/age-of-unsm/releases">Todas las versiones</a></li><li>Versión alfa 0.59.2</li></ul>
+      <ul><li><a href="#descarga">Instalador para Windows</a></li><li><a href="#requisitos">Requisitos</a></li><li><a href="https://github.com/JOCHIMANU/age-of-unsm/releases">Todas las versiones</a></li><li>Versión 1.0.0</li></ul>
     </div>
   </div>
   <div class="legal">
