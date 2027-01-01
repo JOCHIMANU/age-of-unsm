@@ -55,7 +55,11 @@ nav .l:hover{border-color:var(--oro)}
 .lema small{font-size:14.5px;color:var(--niebla)}
 
 /* Las siete facultades formadas al pie de la portada: la primera elección del jugador. */
-.fila{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 var(--lado) 18px;gap:4px}
+.fila{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:0 var(--lado) 18px;gap:4px}
+/* La casilla de las facultades que faltan: no se puede elegir todavía. */
+.fila .proxima{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;border-bottom:3px dashed #f1ebdd2e;padding-bottom:10px}
+.fila .proxima b{display:grid;place-items:center;height:clamp(46px,9vh,96px);font:600 clamp(44px,8.4vh,88px)/1 Serif4,Georgia,serif;color:transparent;-webkit-text-stroke:1.5px #f1ebdd8c}
+.fila .proxima span{font-size:clamp(11px,1.05vw,16px);letter-spacing:.02em;color:var(--niebla)}
 .fila button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;border-bottom:3px solid #f1ebdd2e;padding-bottom:10px;transition:border-color .25s}
 .fila img{height:clamp(46px,9vh,96px);width:100%;object-fit:contain;filter:drop-shadow(0 10px 8px #000c);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .fila span{font:600 clamp(13px,1.3vw,19px) Serif4,Georgia,serif;letter-spacing:.06em}
@@ -106,7 +110,7 @@ svg.emblema{max-width:300px}
 .campana>p{margin-top:14px;max-width:60ch;color:var(--niebla)}
 .misiones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
 .mision{display:flex;flex-direction:column;background:var(--hondo);border-top:3px solid var(--oro)}
-.mision img{width:100%;height:auto;aspect-ratio:900/460;object-fit:contain;padding:22px 22px 0;background:radial-gradient(60% 70% at 50% 62%,color-mix(in srgb,var(--m) 42%,transparent),transparent 100%);filter:drop-shadow(0 14px 10px #000a)}
+.mision img{width:100%;height:auto;aspect-ratio:900/460;object-fit:cover}
 .mision div{padding:24px 30px 32px;border-top:1px solid #f1ebdd26}
 .mision h3{font-size:clamp(26px,2.6vw,36px);margin-bottom:10px}
 .mision p{color:var(--niebla);max-width:52ch}
@@ -177,13 +181,17 @@ dialog img{max-height:92vh}
 .equipos dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid #f1ebdd1f}
 .equipos dt{color:var(--niebla)}
 .requisitos>p{margin-top:24px;font-size:14px;color:var(--niebla)}
-.final{position:relative;text-align:center;padding:150px var(--lado) 130px;background:linear-gradient(#05120de0,#05120db8,#05120df2),url(img/base-fdcp.jpg) center/cover}
+/* De fondo, la guerra: Sistemas contra Económicas. Se oscurece solo detrás del texto. */
+.final{position:relative;text-align:center;padding:150px var(--lado) 130px;text-shadow:0 2px 12px #000,0 0 5px #000c;
+ background:radial-gradient(42% 62% at 50% 46%,#05120de0 25%,#05120d9c 62%,#05120d00 100%),linear-gradient(var(--selva),#05120d1f 16%,#05120d1f 78%,var(--selva)),url(img/batalla.jpg) center/cover}
+.final .btn{text-shadow:none}
+@media(max-aspect-ratio:1/1){.final{background:linear-gradient(var(--selva),#05120d26 12%,#05120d6b 30%,#05120d6b 74%,#05120de0),url(img/batalla-movil.jpg) center/cover}}
 .final h2{font-size:clamp(46px,8vw,120px)}
 .final>p{margin:20px auto 44px;max-width:46ch}
 .final .btn{font-size:21px;padding:22px 56px}
-.final>.aviso{margin:28px auto 0;max-width:62ch;font-size:14px;color:var(--niebla)}
+.final>.aviso{margin:28px auto 0;max-width:62ch;font-size:14px;color:#e3e8de}
 .aviso a{text-decoration:underline}
-.final ol{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 44px;margin-top:46px;padding-left:20px;color:var(--niebla);font-size:15px}
+.final ol{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 44px;margin-top:46px;padding-left:20px;color:#e3e8de;font-size:15px}
 footer{padding:72px var(--lado) 30px;background:#030b07;border-top:3px solid var(--oro);font-size:15px;color:var(--niebla)}
 .pie{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:40px;padding-bottom:48px}
 .pie b,footer h4{font:600 18px Serif4,Georgia,serif;color:var(--oro-luz)}
@@ -325,11 +333,11 @@ footer a:hover{color:#fff;text-decoration:underline}
   <p>Historias de la vida universitaria, para jugar solo y con sus propias reglas.</p>
   <div class="misiones">
     <article class="mision" style="--m:#d9a441">
-      <img src="img/campana-1.webp" alt="Postulantes de la primera misión" loading="lazy" width="900" height="460">
+      <img src="img/campana-1.webp" alt="Postulantes frente al CPU" loading="lazy" width="900" height="460">
       <div><h3>Misión 1: El ingreso</h3><p>Veinte postulantes entran al CPU y tú eres sus padres. Junta comida, materiales y dinero para que no se retiren antes del examen.</p></div>
     </article>
     <article class="mision" style="--m:#c4622d">
-      <img src="img/campana-2.webp" alt="Cachimbos vendiendo junto a un puesto" loading="lazy" width="900" height="460">
+      <img src="img/campana-2.webp" alt="Cachimbos con sus mandiles junto a un puesto de venta" loading="lazy" width="900" height="460">
       <div><h3>Misión 2: La fiesta de cachimbos</h3><p>Ya ingresaron y quieren celebrar. Dales un oficio, cuida los puestos de los rateros y junta para el local y la orquesta.</p></div>
     </article>
   </div>
@@ -515,7 +523,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 <section class="final" id="descarga">
   <h2>Entra a la selva</h2>
   <p>Para un jugador, en Windows. No necesitas internet ni crear una cuenta.</p>
-  <a class="btn" href="https://github.com/JOCHIMANU/age-of-unsm/releases/latest/download/AGE-OF-UNSM-Instalador.exe">Descargar instalador <span id="peso">(90 MB)</span></a>
+  <a class="btn" href="https://github.com/JOCHIMANU/age-of-unsm/releases/latest/download/AGE-OF-UNSM-Instalador.exe">Descargar instalador <span id="peso">(220 MB)</span></a>
   <ol><li>Abre el instalador</li><li>Acepta los términos y elige la carpeta</li><li>Juega desde el acceso directo</li></ol>
   <p class="aviso">El instalador todavía no tiene firma digital, así que Windows puede mostrar «Windows protegió su PC». Si lo descargaste de esta página, pulsa «Más información» y luego «Ejecutar de todas formas».</p>
   <p class="aviso"><a href="https://github.com/JOCHIMANU/age-of-unsm/releases/latest/download/AGE-OF-UNSM.zip">O descarga el ZIP, sin instalación</a></p>
@@ -561,7 +569,7 @@ footer a:hover{color:#fff;text-decoration:underline}
     </div>
     <div>
       <h4>Descarga</h4>
-      <ul><li><a href="#descarga">Instalador para Windows</a></li><li><a href="#requisitos">Requisitos</a></li><li><a href="https://github.com/JOCHIMANU/age-of-unsm/releases">Todas las versiones</a></li><li>Versión alfa 0.47.0</li></ul>
+      <ul><li><a href="#descarga">Instalador para Windows</a></li><li><a href="#requisitos">Requisitos</a></li><li><a href="https://github.com/JOCHIMANU/age-of-unsm/releases">Todas las versiones</a></li><li>Versión alfa 0.59.2</li></ul>
     </div>
   </div>
   <div class="legal">
@@ -608,7 +616,7 @@ function elegir(i){
   $('marca').textContent = f.s; $('carrera').textContent = f.n; $('lema').textContent = f.l;
   $('rasgos').innerHTML = f.r.map(t=>`<li>${t}</li>`).join('');
   $('habilidad').textContent = f.h; $('efecto').textContent = f.e;
-  const unidades = oculta => tropas.map((t,j)=>`<img src="img/${f.id}-${t[0]}.webp" alt="${oculta ? '' : j < 3 ? f.u[j] : t[1]}">`).join('');
+  const unidades = oculta => tropas.filter(t => t[0] !== 'grua' || f.id === 'fica').map((t,j)=>`<img src="img/${f.id}-${t[0]}.webp" alt="${oculta ? '' : j < 3 ? f.u[j] : t[1]}">`).join('');
   $('tropa').innerHTML = `<div class="desfile">${unidades(false)}${unidades(true)}</div>`;
 }
 function mostrar(i){
@@ -636,6 +644,7 @@ F.forEach((f,i)=>{
   $('pasar').append(d);
   const pt = document.createElement('i'); pt.style.setProperty('--c', f.c); $('puntos').append(pt);
 });
+$('fila').insertAdjacentHTML('beforeend', '<div class="proxima"><b aria-hidden="true">?</b><span>Próximamente</span></div>');
 elegir(0); mostrar(6);
 const barra = document.querySelector('nav');
 const abrir = si => { barra.classList.toggle('abierto', si); $('menu').setAttribute('aria-expanded', si); };
